@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            font-family: 'Arial', sans-serif;
+            transition: background 0.3s ease;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(-45deg, #1a1a1a, #2d2d2d, #1a3a3a, #1a2d2d);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: #fff;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
+        }
+
+        .counter-display {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            animation: pulse 2s infinite, float 3s ease-in-out infinite;
+            padding: 30px;
+            border-radius: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(102, 126, 234, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(102, 126, 234, 1); }
+        }
+
+        ul {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.8), rgba(0, 230, 255, 0.8));
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        li {
+            background: rgba(255, 255, 255, 0.2);
+            color: rgb(233, 60, 175);
+            padding: 12px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border-radius: 10px;
+            font-weight: bold;
+            border-left: 4px solid rgb(233, 60, 175);
+            animation: slideInLeft 0.6s ease;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        li:hover {
+            background: rgba(0, 212, 255, 0.8);
+            transform: translateX(15px) rotateZ(2deg);
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+
+        table {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.9), rgba(0, 230, 255, 0.9));
+            color: black;
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        table tr {
+            transition: all 0.3s ease;
+        }
+
+        table tr:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.02);
+        }
+
+        table td, table th {
+            padding: 15px;
+            text-align: left;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.6);
+        }
+
+        input, textarea, select {
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid rgba(102, 126, 234, 0.5);
+            border-radius: 10px;
+            font-size: 14px;
+            width: 100%;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+            transform: scale(1.02);
+        }
+
+        .form-group {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            animation: slideUp 0.6s ease;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.9), rgba(139, 195, 74, 0.9));
+            padding: 25px;
+            margin-top: 20px;
+            border-radius: 15px;
+            display: none;
+            border-left: 6px solid #4CAF50;
+            color: white;
+            box-shadow: 0 8px 32px rgba(76, 175, 80, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .result.show {
+            display: block;
+            animation: bounceIn 0.5s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        h3 {
+            color: white;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+            margin-top: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: slideInDown 0.6s ease;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        a:hover {
+            background-color: rgba(102, 126, 234, 0.5);
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        p {
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, white, transparent);
+            margin: 15px 0;
+        }
+
+        img {
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            max-width: 100%;
+            height: auto;
+        }
+
+        img:hover {
+            transform: scale(1.05) rotateZ(-2deg);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .interactive-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.6s ease;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .stat-box {
+            background: rgba(102, 126, 234, 0.3);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            color: white;
+            margin: 10px;
+            flex: 1;
+            min-width: 150px;
+            border: 2px solid rgba(102, 126, 234, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            background: rgba(102, 126, 234, 0.6);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        label {
+            color: white;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .dark-mode p {
+            color: #e0e0e0;
+        }
+
+        .dark-mode h3 {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode input,
+        body.dark-mode textarea,
+        body.dark-mode select {
+            background: rgba(50, 50, 50, 0.9);
+            color: #fff;
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        
+        /* TABLET & SMALL DEVICES (768px and below) */
+        @media screen and (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+                margin: 60px auto 0;
+            }
+
+            .counter-display {
+                top: 70px;
+                left: 10px;
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+
+            .theme-toggle {
+                top: 10px;
+                right: 10px;
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+
+            h1 {
+                padding: 20px;
+                font-size: 24px;
+            }
+
+            h3 {
+                font-size: 20px;
+                margin-top: 20px;
+                padding-bottom: 10px;
+            }
+
+            p {
+                font-size: 14px;
+                margin: 10px 0;
+            }
+
+            ul {
+                padding: 15px;
+            }
+
+            li {
+                padding: 10px;
+                margin: 6px 0;
+                font-size: 14px;
+            }
+
+            li:hover {
+                transform: translateX(10px) rotateZ(1deg);
+            }
+
+            .btn {
+                padding: 10px 18px;
+                font-size: 14px;
+                margin: 8px 3px;
+                border-radius: 20px;
+            }
+
+            .stats {
+                flex-direction: column;
+                margin: 15px 0;
+            }
+
+            .stat-box {
+                min-width: 100%;
+                margin: 8px 0;
+                padding: 15px;
+            }
+
+            .stat-number {
+                font-size: 28px;
+            }
+
+            input, textarea, select {
+                padding: 12px;
+                font-size: 16px;
+                margin: 8px 0;
+            }
+
+            .form-group {
+                margin: 15px 0;
+                padding: 15px;
+            }
+
+            table {
+                font-size: 13px;
+                margin: 15px 0;
+            }
+
+            table td, table th {
+                padding: 10px;
+            }
+
+            .interactive-section {
+                padding: 15px;
+                margin: 15px 0;
+            }
+
+            label {
+                font-size: 14px;
+            }
+
+            .result {
+                padding: 15px;
+                margin-top: 15px;
+            }
+
+            .result h4 {
+                font-size: 16px;
+            }
+
+            .result p {
+                font-size: 13px;
+            }
+
+            img {
+                width: 100%;
+                height: auto;
+                margin: 10px 0;
+            }
+        }
+
+        /* MOBILE PHONES (480px and below) */
+        @media screen and (max-width: 480px) {
+            * {
+                margin: 0;
+                padding: 0;
+            }
+
+            body {
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 15px 10px;
+                margin: 80px auto 0;
+                max-width: 100%;
+            }
+
+            .counter-display {
+                top: 65px;
+                left: 5px;
+                padding: 8px 12px;
+                font-size: 12px;
+                border-radius: 10px;
+            }
+
+            .theme-toggle {
+                top: 5px;
+                right: 5px;
+                padding: 6px 12px;
+                font-size: 11px;
+                border-radius: 20px;
+            }
+
+            h1 {
+                padding: 15px;
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+
+            h3 {
+                font-size: 18px;
+                margin-top: 15px;
+                padding-bottom: 8px;
+                border-bottom: 3px solid #667eea;
+            }
+
+            p {
+                font-size: 13px;
+                margin: 8px 0;
+                line-height: 1.5;
+            }
+
+            hr {
+                margin: 10px 0;
+            }
+
+            ul {
+                padding: 12px;
+                border-radius: 10px;
+            }
+
+            li {
+                padding: 8px;
+                margin: 5px 0;
+                font-size: 13px;
+                border-radius: 8px;
+            }
+
+            li:hover {
+                transform: translateX(8px) rotateZ(0.5deg);
+            }
+
+            .btn {
+                padding: 10px 16px;
+                font-size: 13px;
+                margin: 6px 2px;
+                border-radius: 18px;
+                width: 100%;
+                display: inline-block;
+            }
+
+            .stats {
+                flex-direction: column;
+                margin: 12px 0;
+                padding: 0;
+            }
+
+            .stat-box {
+                min-width: 100%;
+                margin: 6px 0;
+                padding: 12px;
+                border-radius: 8px;
+                font-size: 13px;
+            }
+
+            .stat-number {
+                font-size: 24px;
+                margin-top: 5px;
+            }
+
+            input, textarea, select {
+                padding: 12px;
+                font-size: 16px;
+                margin: 8px 0;
+                border-radius: 8px;
+            }
+
+            .form-group {
+                margin: 12px 0;
+                padding: 12px;
+                border-radius: 10px;
+            }
+
+            label {
+                font-size: 13px;
+                margin-bottom: 6px;
+            }
+
+            table {
+                font-size: 12px;
+                margin: 12px 0;
+                border-radius: 8px;
+                overflow-x: auto;
+                display: block;
+            }
+
+            table td, table th {
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            .interactive-section {
+                padding: 12px;
+                margin: 12px 0;
+                border-radius: 10px;
+            }
+
+            .result {
+                padding: 12px;
+                margin-top: 12px;
+                border-radius: 10px;
+                border-left: 4px solid #4CAF50;
+            }
+
+            .result h4 {
+                font-size: 15px;
+                margin-bottom: 8px;
+            }
+
+            .result p {
+                font-size: 12px;
+                margin: 5px 0;
+            }
+
+            img {
+                width: 100%;
+                height: auto;
+                margin: 10px 0;
+                border-radius: 10px;
+            }
+
+            a {
+                font-size: 13px;
+                padding: 4px 8px;
+            }
+
+            .btn:hover {
+                transform: translateY(-2px);
+            }
+
+            .btn:active {
+                transform: translateY(0px);
+            }
+
+            input:focus, textarea:focus, select:focus {
+                transform: scale(1);
+            }
+        }
+
+        /* SMALL DEVICES (320px - 480px) */
+        @media screen and (max-width: 360px) {
+            .container {
+                padding: 12px 8px;
+            }
+
+            .counter-display {
+                padding: 6px 10px;
+                font-size: 11px;
+            }
+
+            .theme-toggle {
+                padding: 5px 10px;
+                font-size: 10px;
+            }
+
+            h1 {
+                padding: 12px;
+                font-size: 18px;
+            }
+
+            h3 {
+                font-size: 16px;
+            }
+
+            p {
+                font-size: 12px;
+            }
+
+            .btn {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .stat-number {
+                font-size: 20px;
+            }
+
+            table {
+                font-size: 11px;
+            }
+
+            table td, table th {
+                padding: 6px;
+            }
+        }
+
+        /* LARGE TABLETS & LANDSCAPE (1024px and above) */
+        @media screen and (min-width: 1024px) {
+            .container {
+                max-width: 1100px;
+                padding: 50px 30px;
+            }
+
+            .stats {
+                justify-content: space-around;
+            }
+
+            .stat-box {
+                min-width: 200px;
+            }
+
+            .btn {
+                padding: 12px 30px;
+            }
+        }
+
+        /* EXTRA LARGE SCREENS (1440px and above) */
+        @media screen and (min-width: 1440px) {
+            .container {
+                max-width: 1300px;
+                padding: 60px 40px;
+            }
+
+            h1 {
+                padding: 40px;
+                font-size: 32px;
+            }
+
+            .stat-box {
+                min-width: 250px;
+            }
+        }
+
+        /* ORIENTATION SPECIFIC */
+        @media (orientation: landscape) and (max-height: 500px) {
+            .container {
+                margin-top: 60px;
+            }
+
+            .counter-display,
+            .theme-toggle {
+                font-size: 12px;
+                padding: 8px 12px;
+            }
+
+            h1 {
+                padding: 15px;
+                margin-bottom: 10px;
+            }
+        }
+
+        /* TOUCH DEVICES OPTIMIZATION */
+        @media (hover: none) and (pointer: coarse) {
+            .btn {
+                padding: 14px 24px;
+                min-height: 44px;
+            }
+
+            li {
+                padding: 12px;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+
+            input, textarea, select {
+                min-height: 44px;
+            }
+
+            .theme-toggle,
+            .counter-display {
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="counter-display">👆 Klik: <span id="clickCount">0</span></div>
+    <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+    <div class="container">
+    <h1>Bab 1</h1>
+    
+    <div class="stats">
+        <div class="stat-box">
+            <div>⚡ Total Klik</div>
+            <div class="stat-number" id="statKlik">0</div>
+        </div>
+        <div class="stat-box">
+            <div>📝 Pesan Terkirim</div>
+            <div class="stat-number" id="statPesan">0</div>
+        </div>
+        <div class="stat-box">
+            <div>🎮 Skor Game</div>
+            <div class="stat-number" id="statSkor">0</div>
+        </div>
+    </div>
+
+    <p>Website ini dibuat oleh zidan sebagai pembelajaran struktur HTML, CCS, JavaScript.<hr>Dan untuk menghilangkan kegabutan saya.<hr>Website ini dibuat pada tanggal 08 Mei 2026.<hr> </p>
+
+    <ul>
+        <li>Beranda</li>
+        <li>Daftar Isi</li>
+        <li>Kontak</li>
+        <li>Tentang</li>
+    </ul>
+
+    <ol>
+        <li>Beranda</li>
+        <li>Daftar Isi</li>
+        <li>Kontak</li>
+        <li>Tentang</li>
+    </ol>
+
+    <table>
+        <tr>
+            <th>Nama</th>
+            <th>Usia</th>
+            <th>Kota</th>
+        </tr>
+        <tr>
+            <td>Khoerudin</td>
+            <td>22</td>
+            <td>Bogor</td>
+        </tr>
+        <tr>
+            <td>Lina</td>
+            <td>22</td>
+            <td>Bandung</td>
+        </tr>
+    </table>
+
+    <table border="1">
+        <tr>
+            <th>Nama</th>
+            <th>Usia</th>
+            <th>Kota</th>
+        </tr>
+        <tr>
+            <td>Khoerudin</td>
+            <td>22</td>
+            <td>Bogor</td>
+        </tr>
+        <tr>
+            <td>Lina</td>
+            <td>22</td>
+            <td>Bandung</td>
+        </tr>
+    </table>
+
+    <a href="https://youtube.com">YouTube</a>
+
+    <img src="gambar.png" alt="Boemi Pertitwi Roleplay" width="200" height="100%">
+
+    <P>3. Break / Enter Pakasa (br)<br>Contoh: Halo<br>Dunia</P>
+
+    <p>$. Div<br> Kotak pembungkus. Ini penting banget nanti pas buat belajar CSS.<br>```<div>
+        Ini isi div
+    </div>```.<br> Anggap saja seperti Container</p>
+
+    <div class="interactive-section">
+        <h3>🎮 Mini Game Interaktif</h3>
+        <p>Klik tombol di bawah untuk mendapatkan poin!</p>
+        <button class="btn btn-secondary" onclick="playGame()">🎯 Klik Untuk Poin!</button>
+        <button class="btn" onclick="resetGame()">🔄 Reset Game</button>
+        <div id="gameMessage" style="color: white; font-weight: bold; margin-top: 10px; font-size: 18px;"></div>
+    </div>
+
+    <h3>5. Input Form</h3>
+    <p>Yang tadi lu minta juga penting</p>
+    
+    <div class="form-group">
+        <label for="nama">Nama:</label>
+        <input type="text" id="nama" placeholder="Masukkan nama Anda">
+    </div>
+
+    <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Masukkan email Anda">
+    </div>
+
+    <div class="form-group">
+        <label for="pesan">Pesan:</label>
+        <textarea id="pesan" placeholder="Tulis pesan Anda di sini..." rows="5"></textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="kategori">Kategori:</label>
+        <select id="kategori">
+            <option value="">-- Pilih Kategori --</option>
+            <option value="pertanyaan">Pertanyaan</option>
+            <option value="saran">Saran</option>
+            <option value="keluhan">Keluhan</option>
+            <option value="lainnya">Lainnya</option>
+        </select>
+    </div>
+
+    <button class="btn" onclick="kirimForm()">Kirim Pesan</button>
+    <button class="btn btn-secondary" onclick="resetForm()">Bersihkan Form</button>
+    <button class="btn" onclick="toggleInfo()">Tampilkan Info</button>
+
+    <div id="result" class="result">
+        <h4>Data yang Anda Kirim:</h4>
+        <p><strong>Nama:</strong> <span id="hasil-nama"></span></p>
+        <p><strong>Email:</strong> <span id="hasil-email"></span></p>
+        <p><strong>Kategori:</strong> <span id="hasil-kategori"></span></p>
+        <p><strong>Pesan:</strong> <span id="hasil-pesan"></span></p>
+    </div>
+
+    </div>
+
+    <script>
+        // ==================== VARIABEL GLOBAL ====================
+        let clickCount = 0;
+        let pesan_count = 0;
+        let gameScore = 0;
+        let isDarkMode = false;
+
+        // ==================== DARK MODE TOGGLE ====================
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            const body = document.body;
+            const btn = document.querySelector('.theme-toggle');
+            
+            if (isDarkMode) {
+                body.classList.add('dark-mode');
+                btn.textContent = '☀️ Light Mode';
+                localStorage.setItem('theme', 'dark');
+                createParticles();
+            } else {
+                body.classList.remove('dark-mode');
+                btn.textContent = '🌙 Dark Mode';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // ==================== PARTICLE EFFECTS ====================
+        function createParticles() {
+            const particleCount = 20;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 10 + 5 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.background = 'rgba(' + Math.random() * 255 + ',' + Math.random() * 255 + ',' + Math.random() * 255 + ',0.5)';
+                particle.style.borderRadius = '50%';
+                particle.style.animation = 'float ' + (Math.random() * 3 + 3) + 's infinite';
+                document.body.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 5000);
+            }
+        }
+
+        // ==================== COUNTER SYSTEM ====================
+        function incrementClickCount() {
+            clickCount++;
+            document.getElementById('clickCount').textContent = clickCount;
+            document.getElementById('statKlik').textContent = clickCount;
+            createClickEffect();
+        }
+
+        function createClickEffect() {
+            const effect = document.createElement('div');
+            effect.style.position = 'fixed';
+            effect.style.left = Math.random() * window.innerWidth + 'px';
+            effect.style.top = Math.random() * window.innerHeight + 'px';
+            effect.style.fontSize = '24px';
+            effect.style.fontWeight = 'bold';
+            effect.style.pointerEvents = 'none';
+            effect.style.zIndex = '999';
+            effect.textContent = '+1 👆';
+            effect.style.animation = 'fadeOut 1s ease forwards';
+            document.body.appendChild(effect);
+            
+            setTimeout(() => effect.remove(), 1000);
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                0% { opacity: 1; transform: translateY(0); }
+                100% { opacity: 0; transform: translateY(-50px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // ==================== SCRIPT FORM YANG SUDAH ADA ====================
+        function kirimForm() {
+            const nama = document.getElementById('nama').value;
+            const email = document.getElementById('email').value;
+            const pesan = document.getElementById('pesan').value;
+            const kategori = document.getElementById('kategori').value;
+
+            if (nama === '' || email === '' || pesan === '' || kategori === '') {
+                alert('Mohon isi semua field!');
+                return;
+            }
+
+            document.getElementById('hasil-nama').textContent = nama;
+            document.getElementById('hasil-email').textContent = email;
+            document.getElementById('hasil-kategori').textContent = kategori;
+            document.getElementById('hasil-pesan').textContent = pesan;
+            
+            document.getElementById('result').classList.add('show');
+            pesan_count++;
+            document.getElementById('statPesan').textContent = pesan_count;
+            
+            alert('Terima kasih ' + nama + ', pesan Anda telah terkirim!');
+            incrementClickCount();
+        }
+
+        function resetForm() {
+            document.getElementById('nama').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('pesan').value = '';
+            document.getElementById('kategori').value = '';
+            document.getElementById('result').classList.remove('show');
+            alert('Form telah direset!');
+        }
+
+        function toggleInfo() {
+            const result = document.getElementById('result');
+            if (result.classList.contains('show')) {
+                result.classList.remove('show');
+            } else {
+                alert('Isi form dan klik "Kirim Pesan" untuk melihat data Anda!');
+            }
+        }
+
+        // ==================== MINI GAME ====================
+        function playGame() {
+            gameScore += Math.floor(Math.random() * 10 + 5);
+            document.getElementById('statSkor').textContent = gameScore;
+            
+            const messages = [
+                '🎉 Luar Biasa! +' + Math.floor(Math.random() * 10 + 5) + ' Poin!',
+                '⭐ Mantap! Terus Diklik!',
+                '💯 Sempurna! Score Meningkat!',
+                '🚀 Terbang Tinggi!',
+                '🔥 Panas Banget!'
+            ];
+            
+            const messageEl = document.getElementById('gameMessage');
+            messageEl.textContent = messages[Math.floor(Math.random() * messages.length)];
+            messageEl.style.animation = 'none';
+            setTimeout(() => messageEl.style.animation = 'glow 0.5s ease', 10);
+            
+            incrementClickCount();
+            createGameParticles();
+        }
+
+        function resetGame() {
+            gameScore = 0;
+            document.getElementById('statSkor').textContent = '0';
+            document.getElementById('gameMessage').textContent = '';
+            alert('Game direset! Skor kembali ke 0');
+        }
+
+        function createGameParticles() {
+            for (let i = 0; i < 5; i++) {
+                const particle = document.createElement('div');
+                particle.textContent = '⭐';
+                particle.style.position = 'fixed';
+                particle.style.left = Math.random() * window.innerWidth + 'px';
+                particle.style.top = Math.random() * window.innerHeight + 'px';
+                particle.style.fontSize = '20px';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '999';
+                particle.style.animation = 'float 2s ease forwards';
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 2000);
+            }
+        }
+
+        // ==================== EVENT LISTENERS ====================
+        window.addEventListener('load', function() {
+            // Load theme preference
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                toggleTheme();
+            }
+
+            // Interactive list items
+            const listItems = document.querySelectorAll('li');
+            listItems.forEach((item, index) => {
+                item.addEventListener('click', function() {
+                    alert('🎯 Anda memilih: ' + this.textContent);
+                    incrementClickCount();
+                });
+            });
+
+            // Global click counter
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('button') && !e.target.closest('input') && !e.target.closest('textarea') && !e.target.closest('select')) {
+                    // Jangan hitung klik pada elemen input
+                }
+            });
+        });
+
+        // ==================== SMOOTH SCROLL ====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ==================== AUTO-SAVE FORM ====================
+        window.addEventListener('beforeunload', function() {
+            const nama = document.getElementById('nama').value;
+            if (nama) {
+                localStorage.setItem('lastNama', nama);
+            }
+        });
+
+        window.addEventListener('load', function() {
+            const lastNama = localStorage.getItem('lastNama');
+            if (lastNama) {
+                document.getElementById('nama').value = lastNama;
+            }
+        });
+    </script>
+    <p>Jenis lain:</p>
+    <input type="password">
+    <input type="email">
+    <input type="number">
+
+    <h3>6. Button</h3>
+    <button>Klik Saya</button>
+    <p>Tombol. Manusia suka tombol. Kalau ada tombol rasanya aplikasi jadi "Canggih"</p>
+
+    <h3>7. Textarea</h3>
+    <textarea name="pesan" id="pesan" cols="30" rows="10">Tulis Sesuatu</textarea>
+    <p>Artinya<br><li>rows = tinggi</li><br><li>cols = lebar</li><br>Contoh Lengkap:</p>
+    <lable>Komentar</lable>
+    <br><br>
+
+    <textarea rows="5" cols="30">Tulis Sesuatu.....</textarea>
+    <p>test</p>
+    <textarea placeholder="Masukan Pesan..."></textarea>
+
+    <script>
+
+    </script>
+</body>
+</html>
